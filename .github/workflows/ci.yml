@@ -11,8 +11,8 @@ jobs:
     name: golden vectors are reproducible
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
       - run: uv run --python 3.12 --project implementations/python python tests/generate_vectors.py > /dev/null
       - name: committed vectors must equal freshly generated ones
         run: git diff --exit-code --stat -- tests/vectors
@@ -26,8 +26,8 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with: { enable-cache: true, cache-dependency-glob: "implementations/python/uv.lock" }
       - run: uv sync --locked --python ${{ matrix.python }} --project implementations/python
       - run: uv run --locked --python ${{ matrix.python }} --project implementations/python python tests/test_python.py
@@ -50,8 +50,8 @@ jobs:
       fail-fast: false
       matrix: { node: ["18", "20", "22"] }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: "${{ matrix.node }}" }
       - run: node tests/test_js.mjs
       - name: TypeScript definitions type-check
@@ -67,8 +67,8 @@ jobs:
         go: ["1.22", "1.23", "stable"]
     defaults: { run: { working-directory: implementations/go } }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with: { go-version: "${{ matrix.go }}", cache-dependency-path: implementations/go/go.mod }
       - run: go vet ./...
       - name: gofmt
@@ -86,7 +86,7 @@ jobs:
         toolchain: ["1.75", stable]
     defaults: { run: { working-directory: implementations/rust } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
         with: { toolchain: "${{ matrix.toolchain }}" }
       - uses: Swatinem/rust-cache@v2
@@ -101,11 +101,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: [python, javascript, go, rust]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v7
         with: { node-version: "22" }
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with: { go-version: "stable", cache-dependency-path: implementations/go/go.mod }
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
